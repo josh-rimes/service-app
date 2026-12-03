@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+
+# Expo and generated native projects
+.expo/
+apps/mobile/android/
+apps/mobile/ios/
+
+# Environment files (keep examples tracked)
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.env.*
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# GitHub
+copilot-instructions.md
