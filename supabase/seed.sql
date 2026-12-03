@@ -1,0 +1,1 @@
+-- Add local-only seed data here when the initial schema is defined.
