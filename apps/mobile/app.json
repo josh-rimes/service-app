@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "HotFix",
+    "slug": "hotfix",
+    "scheme": "hotfix",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      }
+    }
+  }
+}
