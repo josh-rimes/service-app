@@ -1,9 +1,9 @@
-# HotFix data model proposal
+# HotFix data model (approved)
 
-This is a proposal for the quote-based marketplace on Supabase Postgres. It is
-not a migration or an approved schema. IDs below are UUIDs; timestamps are
-`timestamptz`; money is stored as integer minor units plus an ISO 4217 currency
-code. Supabase Auth remains the source of user identity.
+This document defines the approved baseline data model for the quote-based
+marketplace on Supabase Postgres. IDs are UUIDs; timestamps are `timestamptz`;
+money is stored as integer minor units plus an ISO 4217 currency code. Supabase
+Auth remains the source of user identity.
 
 ## Entities and relationships
 
@@ -135,7 +135,7 @@ Use database constraints and narrowly scoped transactional functions/server
 code for acceptance, booking creation, and payment updates. Never trust a client
 to set another user's ID or a Stripe-confirmed status.
 
-## Proposed state machines
+## State machines
 
 - **Job:** `draft -> open -> quoted -> accepted -> in_progress -> completed`.
   `open` and `quoted` can alternate as quotes arrive/are withdrawn. Customer may
@@ -157,14 +157,16 @@ to set another user's ID or a Stripe-confirmed status.
 - **Review:** `pending -> published` or `hidden` for moderation; create only
   once the booking is completed. Each participant can review the other once.
 
-## Decisions needed before SQL
+## Approved behavior and implementation notes
 
-The revised proposal reflects the requested single-role accounts, multiple
-categories per job, mutual reviews, coarse job locations before acceptance,
-quote revisions replacing the current quote, and Stripe Connect delayed
-transfer after payment at quote acceptance. Only the customer can confirm
-completion; either participant can dispute, and both can upload private booking
-evidence images.
+Accounts have a single role; jobs may have multiple categories; reviews are
+mutual; job locations are approximate before acceptance; quote revisions replace
+the current quote; and payment is collected at quote acceptance via Stripe
+Connect delayed transfer. Only the customer can confirm completion. Either
+participant can dispute before release, and both can upload private booking
+evidence images. The dispute window is three calendar days.
 
-The dispute window is three calendar days. This model still requires your
-approval before SQL or migrations are written.
+Validate the applicable Stripe Connect delayed-transfer flow before payment
+implementation; this model does not assert legally regulated escrow. Enforce
+cross-row invariants and state transitions with database constraints and
+trusted transactional functions/server code as appropriate.
