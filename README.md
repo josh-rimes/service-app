@@ -27,6 +27,10 @@ cp .env.example apps/mobile/.env
 
 Replace the example values with your local project settings. Never commit real
 credentials. The app reads its public Expo variables from `apps/mobile/.env`.
+`EXPO_PUBLIC_APP_ENV` selects the app configuration: use `dev` for development
+(the default) or `prod` for production builds. You can also start the app
+directly with `pnpm --filter mobile start` and typecheck it with
+`pnpm --filter mobile typecheck`.
 Supabase Edge Function secrets should be supplied through the Supabase CLI or
 your deployment environment, not committed to `.env` files.
 
