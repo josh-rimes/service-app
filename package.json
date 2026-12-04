@@ -6,7 +6,7 @@
     "node": ">=20.19.4"
   },
   "scripts": {
-    "dev": "pnpm --filter @hotfix/mobile start",
+    "dev": "pnpm --filter mobile start",
     "lint": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck",
     "format": "prettier --write .",

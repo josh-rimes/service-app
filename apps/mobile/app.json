@@ -1,12 +1,22 @@
 {
   "expo": {
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow HotFix to find nearby service providers."
+        }
+      ]
+    ],
     "name": "HotFix",
     "slug": "hotfix",
     "scheme": "hotfix",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
     },
