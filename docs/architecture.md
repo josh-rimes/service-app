@@ -11,10 +11,10 @@
 
 ## Service integrations
 
-Supabase is the planned source for authentication, Postgres data, file storage,
-realtime updates, and Edge Functions. Stripe Connect will handle marketplace
-payments. TanStack Query and Zustand are reserved for server and local client
-state respectively. React Hook Form and Zod will handle form validation.
-Sentry and PostHog are planned for error reporting and product analytics.
-
-No product features or backend schema are defined in this initial scaffold.
+Supabase provides authentication, Postgres data, file storage, realtime updates,
+and Edge Functions. The approved marketplace model and local setup are described
+in [data-model.md](./data-model.md) and [local-supabase.md](./local-supabase.md).
+Stripe Connect is planned for marketplace payments. TanStack Query and Zustand
+are reserved for server and local client state respectively. React Hook Form
+and Zod will handle form validation. Sentry and PostHog are planned for error
+reporting and product analytics.

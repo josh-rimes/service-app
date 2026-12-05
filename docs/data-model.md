@@ -13,8 +13,8 @@ Auth remains the source of user identity.
   Auth or otherwise private.
 - **provider_profiles** — optional one-to-one provider details (`user_id` PK/FK
   to profiles; require `account_type = provider`); business name, bio,
-  verification state, approximate service location, service radius, and
-  timestamps.
+  verification state, active flag, approximate service location, service
+  radius, and timestamps.
 - **categories** — service taxonomy (`id`, nullable `parent_id`, unique slug,
   name, active flag, sort order). Jobs may have multiple categories through
   **job_categories** (`job_id`, `category_id`, composite PK); providers can
@@ -105,9 +105,11 @@ Enable PostGIS. Use `geography(Point, 4326)` for:
 Add a GiST spatial index to each. Keep an optional service radius in meters and
 use spatial distance/radius queries for matching. Do not expose raw coordinates
 or the customer's exact address in public job queries; return coarse location
-or distance only. Exact address belongs in `booking_private_details` and is
-available only after acceptance. No spatial index is needed on the exact address
-unless a later feature has a specific spatial query requirement.
+or distance only. Before storing either marketplace point, a database trigger
+rounds both coordinates to two decimal degrees (roughly a 1 km grid in the UK).
+Exact address belongs in `booking_private_details` and is available only after
+acceptance. No spatial index is needed on the exact address unless a later
+feature has a specific spatial query requirement.
 
 ## Row Level Security (RLS)
 
